@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Veiculos.Modelos/Veiculos.Modelos.csproj" />
+  <Project Path="Veiculos.UI/Veiculos.UI.csproj" />
+</Solution>
