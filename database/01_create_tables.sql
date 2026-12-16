@@ -9,8 +9,10 @@ CREATE TABLE veiculos (
 	codigo INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
     placa VARCHAR(7) NOT NULL UNIQUE CHECK (placa ~ '^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$'),
     modelo VARCHAR(50) NOT NULL CHECK (trim(modelo) <> ''),
-	ano INT NOT NULL CHECK (ano >= 1950 AND ano <= EXTRACT(YEAR FROM CURRENT_DATE) + 1),
-    marca_codigo INT NOT NULL REFERENCES marcas (codigo)
+	ano INT NOT NULL CHECK (ano >= 1950 AND ano <= EXTRACT(YEAR FROM CURRENT_DATE)),
+    marca_codigo INT NOT NULL REFERENCES marcas (codigo),
+
+	tipo VARCHAR(10) NOT NULL  CHECK (tipo IN ('CARRO', 'MOTO'))
 );
 
 CREATE UNIQUE INDEX marcas_nome_unq ON marcas (lower(trim(nome)));
